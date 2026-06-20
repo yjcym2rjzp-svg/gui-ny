@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Anh Thương ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(to bottom, #ffe4e1, #ffb6c1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 450px;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+        h1 {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            min-height: 60px;
+        }
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #yesBtn {
+            background-color: #ff4757;
+            color: white;
+        }
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff6b81;
+        }
+        #noBtn {
+            background-color: #747d8c;
+            color: white;
+            position: absolute;
+        }
+        /* Hiệu ứng trái tim bay */
+        .heart {
+            position: absolute;
+            color: #ff6b81;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            opacity: 0;
+            bottom: -10px;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="text"></h1>
+        <p>Anh đã lỡ thương em mất rồi. Làm người yêu anh nhé? 🥰</p>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="selectYes()">Đồng ý ❤️</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Khôngmm 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        // Hiệu ứng chữ gõ từ từ
+        const textToType = "Chào Cậu Đáng Yêu... ✨";
+        let index = 0;
+        function typeText() {
+            if (index < textToType.length) {
+                document.getElementById("text").innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(typeText, 150);
+            }
+        }
+        window.onload = typeText;
+
+        // Làm cho nút Không chạy trốn
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            // Giới hạn vùng chạy trốn của nút không ra khỏi màn hình
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            
+            // Đưa nút ra khỏi container nếu cần thiết để nó bay tự do
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Khi bấm Đồng ý
+        function selectYes() {
+            document.querySelector('.container').innerHTML = `
+                <h1 style="font-size: 2.5rem; color: #ff4757;">Yêu em nhất! 💖</h1>
+                <p style="font-size: 1.2rem;">Hẹn hò thôi nào! Anh sẽ qua đón em liền nhaaa 🥰</p>
+                <div style="font-size: 50px;">👩‍❤️‍👨✨</div>
+            `;
+            // Tăng cường tạo thêm nhiều tim bay
+            setInterval(createHeart, 100);
+        }
+
+        // Tạo hiệu ứng trái tim bay ngẫu nhiên
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's'; // từ 3s - 5s
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        // Tự động tạo tim bay nhẹ nhàng lúc ban đầu
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
